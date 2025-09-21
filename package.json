@@ -1,0 +1,19 @@
+{
+  "name": "jovia-skyfi-proxy",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Secure proxy server for SkyFi Platform API + simple portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "node-fetch": "^3.3.2",
+    "morgan": "^1.10.0",
+    "helmet": "^7.0.0",
+    "dotenv": "^16.4.5"
+  }
+}

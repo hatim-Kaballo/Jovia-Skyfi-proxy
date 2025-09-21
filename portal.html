@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>JOVIA SAT | SkyFi Portal</title>
+    <style>
+      body { font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; margin: 24px; line-height: 1.6; }
+      textarea, input { width: 100%; max-width: 860px; }
+      pre { background:#111; color:#0f0; padding:12px; overflow:auto; max-width: 860px; }
+      button { padding:8px 14px; margin:6px 0; cursor:pointer; }
+      label { display:block; margin-top:10px; }
+    </style>
+  </head>
+  <body>
+    <h2>بوابة صور الأقمار الصناعية — JOVIA SAT</h2>
+
+    <label>رابط API للوكيل (Backend)</label>
+    <input id="apiBase" value="https://YOUR-BACKEND-HOST.example.com">
+
+    <h3>فحص الاتصال</h3>
+    <button id="btnPing">Ping</button>
+    <button id="btnWho">من أنا (WhoAmI)</button>
+    <pre id="healthOut"></pre>
+
+    <h3>بحث الأرشيف</h3>
+    <label>AOI (WKT POLYGON)</label>
+    <textarea id="aoi" rows="4">POLYGON ((-97.7216 30.2857, -97.7216 30.2485, -97.7645 30.2485, -97.7645 30.2857, -97.7216 30.2857))</textarea>
+    <label>من تاريخ (UTC)</label>
+    <input id="fromDate" value="2025-01-01T00:00:00+00:00">
+    <label>إلى تاريخ (UTC)</label>
+    <input id="toDate" value="2025-12-31T23:59:59+00:00">
+    <label>خيارات</label>
+    <input id="openData" type="checkbox" checked> Open Data
+    <button id="btnSearch">ابحث</button>
+    <pre id="archives"></pre>
+
+    <script>
+      function api(path){ return document.getElementById('apiBase').value.replace(/\/$/,'') + path; }
+
+      document.getElementById("btnPing").onclick = async () => {
+        const r = await fetch(api("/api/skyfi/ping"));
+        document.getElementById("healthOut").textContent = await r.text();
+      };
+      document.getElementById("btnWho").onclick = async () => {
+        const r = await fetch(api("/api/skyfi/whoami"));
+        document.getElementById("healthOut").textContent = await r.text();
+      };
+      document.getElementById("btnSearch").onclick = async () => {
+        const body = {
+          aoi: document.getElementById("aoi").value,
+          openData: document.getElementById("openData").checked,
+          productTypes: ["DAY","MULTISPECTRAL"],
+          resolution: "LOW",
+          fromDate: document.getElementById("fromDate").value,
+          toDate: document.getElementById("toDate").value,
+          pageSize: 10
+        };
+        const r = await fetch(api("/api/skyfi/archives"), {
+          method:"POST", headers: {"Content-Type":"application/json"},
+          body: JSON.stringify(body)
+        });
+        document.getElementById("archives").textContent = await r.text();
+      };
+    </script>
+  </body>
+</html>

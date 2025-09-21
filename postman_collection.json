@@ -1,0 +1,46 @@
+{
+  "info": {
+    "name": "JOVIA SkyFi Proxy",
+    "_postman_id": "b2b9b4f0-0000-4000-8000-abcdefabcdef",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Ping",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/skyfi/ping"
+      }
+    },
+    {
+      "name": "WhoAmI",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/skyfi/whoami"
+      }
+    },
+    {
+      "name": "Archives Search",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"aoi\": \"POLYGON ((-97.7216 30.2857, -97.7216 30.2485, -97.7645 30.2485, -97.7645 30.2857, -97.7216 30.2857))\", \"openData\": true, \"productTypes\": [\"DAY\", \"MULTISPECTRAL\"], \"resolution\": \"LOW\", \"fromDate\": \"2025-01-01T00:00:00+00:00\", \"toDate\": \"2025-12-31T23:59:59+00:00\", \"pageSize\": 10}"
+        },
+        "url": "{{base}}/api/skyfi/archives"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base",
+      "value": "https://YOUR-BACKEND-HOST.example.com"
+    }
+  ]
+}

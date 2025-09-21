@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: jovia-skyfi-proxy
+    env: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "npm start"
+    envVars:
+      - key: SKYFI_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: "*"
+    autoDeploy: true
+    healthCheckPath: /health
